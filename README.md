@@ -15,6 +15,7 @@ I will use Python, SQL, and data visualization tools to turn raw data into usefu
 - Identify top-selling products.
 - Analyze customer purchasing patterns.
 - Compare sales across different regions.
+- HTML – Structure and content of the project website.
 - Present the results through a dashboard.
 
 ## Technologies Used
