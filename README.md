@@ -47,4 +47,6 @@ I will use Python, SQL, and data visualization tools to turn raw data into usefu
 - Average Order Value
 - Monthly Sales
 - Region-wise Sales
+- ## Live Dashboard
+- https://app.powerbi.com/links/ha49gMh5OA?ctid=f471b67a-c3c8-44df-8d36-5652865ad709&pbi_source=linkShare
 
