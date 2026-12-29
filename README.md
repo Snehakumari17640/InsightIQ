@@ -19,15 +19,16 @@ I will use Python, SQL, and data visualization tools to turn raw data into usefu
 
 ## Technologies Used
 
-- Python – For data analysis.
-- Pandas – For data cleaning and manipulation.
-- NumPy – For numerical calculations.
-- Matplotlib – For creating charts.
-- Seaborn – For data visualization.
-- SQL – For querying and managing data.
-- Jupyter Notebook – For writing and running code.
-- Power BI – For creating an interactive dashboard.
+## Technologies Used
+## Technologies Used
 
+- Python – Used for data analysis and processing.
+- Pandas – Used for data cleaning, manipulation and analysis.
+- Matplotlib – Used for creating graphs and visualizations.
+- Jupyter Notebook – Used for writing and executing Python code.
+- Power BI – Used for creating interactive business intelligence dashboards.
+- DAX – Used for creating calculated measures such as Total Orders.
+  
 ## Project Workflow
 
 1. Understanding the business problem.
