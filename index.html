@@ -1,0 +1,389 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>InsightIQ | Sales Analytics Platform</title>
+
+<style>
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: 'Segoe UI', Arial, sans-serif;
+    scroll-behavior: smooth;
+}
+
+body {
+    background: #f7f9fd;
+    color: #17243b;
+}
+
+nav {
+    background: white;
+    padding: 20px 8%;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    position: sticky;
+    top: 0;
+    z-index: 10;
+    box-shadow: 0 2px 15px #17243b0d;
+}
+
+.logo {
+    font-size: 25px;
+    font-weight: 800;
+    color: #2856d7;
+}
+
+nav a {
+    text-decoration: none;
+    color: #40506a;
+    margin-left: 22px;
+    font-size: 14px;
+    font-weight: 600;
+}
+
+.hero {
+    padding: 100px 8%;
+    background: linear-gradient(120deg, #e8efff, #f8faff);
+    text-align: center;
+}
+
+.tag {
+    display: inline-block;
+    padding: 9px 18px;
+    background: #dce7ff;
+    color: #2856d7;
+    border-radius: 30px;
+    font-size: 13px;
+    font-weight: 700;
+    margin-bottom: 25px;
+}
+
+.hero h1 {
+    font-size: clamp(38px, 6vw, 65px);
+    margin-bottom: 20px;
+}
+
+.hero h1 span {
+    color: #2856d7;
+}
+
+.hero p {
+    max-width: 700px;
+    margin: auto;
+    color: #65728a;
+    line-height: 1.8;
+    font-size: 17px;
+}
+
+.btn {
+    display: inline-block;
+    margin: 28px 7px 0;
+    padding: 14px 24px;
+    background: #2856d7;
+    color: white;
+    text-decoration: none;
+    border-radius: 8px;
+    font-weight: 600;
+    transition: .3s;
+}
+
+.btn:hover {
+    background: #193da8;
+    transform: translateY(-3px);
+}
+
+.btn.outline {
+    background: white;
+    color: #2856d7;
+    border: 1px solid #2856d7;
+}
+
+section {
+    padding: 75px 8%;
+}
+
+.heading {
+    text-align: center;
+    font-size: 32px;
+    margin-bottom: 12px;
+}
+
+.subheading {
+    text-align: center;
+    color: #78849a;
+    margin-bottom: 40px;
+}
+
+.stats, .cards {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+    gap: 22px;
+}
+
+.stat, .card {
+    background: white;
+    border: 1px solid #e8edf5;
+    border-radius: 15px;
+    padding: 28px;
+    box-shadow: 0 7px 25px #17243b08;
+    transition: .3s;
+}
+
+.stat:hover, .card:hover {
+    transform: translateY(-5px);
+}
+
+.stat h2 {
+    color: #2856d7;
+    font-size: 30px;
+    margin-bottom: 8px;
+}
+
+.stat p, .card p {
+    color: #748097;
+    line-height: 1.7;
+}
+
+.card h3 {
+    color: #2856d7;
+    margin-bottom: 12px;
+}
+
+.card .emoji {
+    font-size: 30px;
+    margin-bottom: 15px;
+}
+
+.dashboard {
+    background: #edf2fb;
+}
+
+.dashboard-box {
+    max-width: 850px;
+    margin: auto;
+    background: white;
+    border-radius: 18px;
+    padding: 40px;
+    text-align: center;
+    border: 1px solid #e2e8f2;
+}
+
+.dashboard-box p {
+    color: #748097;
+    line-height: 1.8;
+    margin-top: 15px;
+}
+
+.tech {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 15px;
+}
+
+.tech span {
+    background: white;
+    border: 1px solid #dce5f5;
+    padding: 13px 22px;
+    border-radius: 9px;
+    color: #2856d7;
+    font-weight: 600;
+}
+
+footer {
+    background: #17243b;
+    color: white;
+    padding: 35px;
+    text-align: center;
+}
+
+footer p {
+    color: #bdc8dc;
+    margin-top: 10px;
+    font-size: 14px;
+}
+
+@media(max-width: 650px) {
+    nav {
+        flex-direction: column;
+        gap: 15px;
+    }
+
+    nav a {
+        margin: 0 6px;
+        font-size: 12px;
+    }
+
+    section {
+        padding: 55px 6%;
+    }
+
+    .hero {
+        padding: 75px 6%;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<nav>
+    <div class="logo">InsightIQ.</div>
+    <div>
+        <a href="#about">About</a>
+        <a href="#insights">Insights</a>
+        <a href="#dashboard">Dashboard</a>
+        <a href="#technology">Tech Stack</a>
+    </div>
+</nav>
+
+<header class="hero">
+    <div class="tag">BUSINESS INTELLIGENCE PROJECT</div>
+
+    <h1>Welcome to <span>InsightIQ</span></h1>
+
+    <p>
+        Transforming raw business data into meaningful insights
+        through Python data analysis, visualization and interactive
+        Power BI dashboards.
+    </p>
+
+    <a class="btn" href="#dashboard">Explore Dashboard</a>
+    <a class="btn outline"
+       href="https://github.com/"
+       target="_blank">GitHub Project</a>
+</header>
+
+<section id="about">
+    <h2 class="heading">About the Project</h2>
+    <p class="subheading">Turning data into smarter decisions</p>
+
+    <div class="card">
+        <p>
+            InsightIQ is a Business Intelligence and Sales Analytics
+            platform developed using the Sample Superstore dataset.
+            It explores sales performance, profitability, customer
+            behaviour, product trends and regional performance
+            through data analysis and interactive visualizations.
+        </p>
+    </div>
+</section>
+
+<section>
+    <h2 class="heading">Project at a Glance</h2>
+    <p class="subheading">Key metrics from the Superstore dataset</p>
+
+    <div class="stats">
+        <div class="stat">
+            <h2>2.30M</h2>
+            <p>Total Sales</p>
+        </div>
+
+        <div class="stat">
+            <h2>286.40K</h2>
+            <p>Total Profit</p>
+        </div>
+
+        <div class="stat">
+            <h2>5,009</h2>
+            <p>Total Orders</p>
+        </div>
+
+        <div class="stat">
+            <h2>9,994</h2>
+            <p>Dataset Records</p>
+        </div>
+    </div>
+</section>
+
+<section id="insights">
+    <h2 class="heading">Project Insights</h2>
+    <p class="subheading">Exploring business performance through data</p>
+
+    <div class="cards">
+        <div class="card">
+            <div class="emoji">📊</div>
+            <h3>Sales Analysis</h3>
+            <p>Analyzed sales across categories, regions and time periods.</p>
+        </div>
+
+        <div class="card">
+            <div class="emoji">💰</div>
+            <h3>Profit Analysis</h3>
+            <p>Explored profitability across products and regions.</p>
+        </div>
+
+        <div class="card">
+            <div class="emoji">👥</div>
+            <h3>Customer Analysis</h3>
+            <p>Identified top customers and customer segments.</p>
+        </div>
+
+        <div class="card">
+            <div class="emoji">📦</div>
+            <h3>Product Analysis</h3>
+            <p>Explored top-selling products and sub-categories.</p>
+        </div>
+
+        <div class="card">
+            <div class="emoji">📈</div>
+            <h3>Trend Analysis</h3>
+            <p>Studied monthly and yearly sales patterns.</p>
+        </div>
+
+        <div class="card">
+            <div class="emoji">🎯</div>
+            <h3>Business Intelligence</h3>
+            <p>Presented findings through Power BI dashboards.</p>
+        </div>
+    </div>
+</section>
+
+<section class="dashboard" id="dashboard">
+    <h2 class="heading">Interactive Dashboard</h2>
+    <p class="subheading">Explore the Power BI sales analytics report</p>
+
+    <div class="dashboard-box">
+        <h2>InsightIQ – Sales Performance Dashboard</h2>
+
+        <p>
+            Explore sales, profit, regional performance,
+            customer analytics and product trends in the
+            interactive Power BI report.
+        </p>
+
+        <a class="btn"
+           href="https://app.powerbi.com/links/ha49gMh5OA?ctid=f471b67a-c3c8-44df-8d36-5652865ad709&amp;pbi_source=linkShare"
+           target="_blank">
+           Open Live Dashboard
+        </a>
+    </div>
+</section>
+
+<section id="technology">
+    <h2 class="heading">Technologies Used</h2>
+    <p class="subheading">Tools and technologies used in this project</p>
+
+    <div class="tech">
+        <span>Python</span>
+        <span>Pandas</span>
+        <span>Matplotlib</span>
+        <span>Jupyter Notebook</span>
+        <span>Power BI</span>
+        <span>DAX</span>
+    </div>
+</section>
+
+<footer>
+    <h2>InsightIQ.</h2>
+    <p>Business Intelligence & Sales Analytics Platform</p>
+    <p>© 2026 InsightIQ | Academic Project</p>
+</footer>
+
+</body>
+</html>
