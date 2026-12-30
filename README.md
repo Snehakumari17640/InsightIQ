@@ -82,8 +82,19 @@ https://snehakumari17640.github.io/InsightIQ/
 **GitHub Repository:**
 https://github.com/Snehakumari17640/InsightIQ
 
-**Power BI Dashboard:**
-Open `InsightIQ_Dashboard.pdf` from the repository to view the exported report.
+
+## Power BI Dashboard
+
+The original Power BI project file is available below.
+
+**Download Power BI Project (.pbix):**
+
+[Download InsightIQ_Dashboard.pbix](InsightIQ_Dashboard.pbix)
+
+**Dashboard Preview (PDF):**
+
+[View InsightIQ Dashboard PDF](InsightIQ_Dashboard.pdf)
+
 
 ## Learning Outcomes
 
