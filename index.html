@@ -5,8 +5,10 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>InsightIQ | Sales Analytics Dashboard</title>
+
 <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
 <script src="https://cdn.jsdelivr.net/npm/papaparse@5.4.1/papaparse.min.js"></script>
+
 <style>
 *{box-sizing:border-box;margin:0;padding:0}
 body{font-family:Arial,sans-serif;background:#f4f7fb;color:#172033}
@@ -28,6 +30,7 @@ footer{text-align:center;color:#64748b;padding:25px}
 @media(max-width:700px){.charts{grid-template-columns:1fr}}
 </style>
 </head>
+
 <body>
 <header>
 <h1>InsightIQ</h1>
@@ -35,6 +38,7 @@ footer{text-align:center;color:#64748b;padding:25px}
 </header>
 
 <main class="container">
+
 <div class="status" id="status">Loading Superstore dataset...</div>
 
 <section class="kpis">
@@ -46,17 +50,37 @@ footer{text-align:center;color:#64748b;padding:25px}
 </section>
 
 <section class="charts">
-<div class="chart-card"><h3>Sales by Category</h3><div class="chart-wrap"><canvas id="categoryChart"></canvas></div></div>
-<div class="chart-card"><h3>Profit by Category</h3><div class="chart-wrap"><canvas id="profitChart"></canvas></div></div>
-<div class="chart-card"><h3>Monthly Sales Trend</h3><div class="chart-wrap"><canvas id="monthlyChart"></canvas></div></div>
-<div class="chart-card"><h3>Sales by Region</h3><div class="chart-wrap"><canvas id="regionChart"></canvas></div></div>
-<div class="chart-card"><h3>Sales and Profit Overview</h3><div class="chart-wrap"><canvas id="overviewChart"></canvas></div></div>
+<div class="chart-card">
+<h3>Sales by Category</h3>
+<div class="chart-wrap"><canvas id="categoryChart"></canvas></div>
+</div>
+
+<div class="chart-card">
+<h3>Profit by Category</h3>
+<div class="chart-wrap"><canvas id="profitChart"></canvas></div>
+</div>
+
+<div class="chart-card">
+<h3>Monthly Sales Trend</h3>
+<div class="chart-wrap"><canvas id="monthlyChart"></canvas></div>
+</div>
+
+<div class="chart-card">
+<h3>Sales by Region</h3>
+<div class="chart-wrap"><canvas id="regionChart"></canvas></div>
+</div>
+
+<div class="chart-card">
+<h3>Sales and Profit Overview</h3>
+<div class="chart-wrap"><canvas id="overviewChart"></canvas></div>
+</div>
 </section>
 
 <div class="links">
 <a href="https://github.com/Snehakumari17640/InsightIQ" target="_blank">GitHub Project</a>
 <a href="https://app.powerbi.com/links/ha49gMh5OA?ctid=f471b67a-c3c8-44df-8d36-5652865ad709&pbi_source=linkShare" target="_blank">Power BI Dashboard</a>
 </div>
+
 </main>
 
 <footer>InsightIQ | Data Analytics Project</footer>
@@ -65,78 +89,121 @@ footer{text-align:center;color:#64748b;padding:25px}
 const money = n => "₹" + Number(n).toLocaleString("en-IN",{maximumFractionDigits:0});
 
 function sum(rows,key){
- return rows.reduce((total,row)=>total+(Number(row[key])||0),0);
+return rows.reduce((total,row)=>total+(Number(row[key])||0),0);
 }
+
 function groupSum(rows,group,key){
- const result={};
- rows.forEach(row=>{
-  const name=row[group] || "Unknown";
-  result[name]=(result[name]||0)+(Number(row[key])||0);
- });
- return result;
+const result={};
+rows.forEach(row=>{
+const name=row[group]||"Unknown";
+result[name]=(result[name]||0)+(Number(row[key])||0);
+});
+return result;
 }
+
 function makeChart(id,type,labels,data,label){
- new Chart(document.getElementById(id),{
-  type:type,
-  data:{labels:labels,datasets:[{
-   label:label,data:data,
-   backgroundColor:["#2563eb","#0d9488","#f59e0b","#8b5cf6","#ec4899"],
-   borderColor:"#2563eb",borderWidth:2,tension:0.3
-  }]},
-  options:{responsive:true,maintainAspectRatio:false,
-   plugins:{legend:{display:type==="doughnut"||type==="pie"}}}
- });
+new Chart(document.getElementById(id),{
+type:type,
+data:{
+labels:labels,
+datasets:[{
+label:label,
+data:data,
+backgroundColor:["#2563eb","#0d9488","#f59e0b","#8b5cf6","#ec4899"],
+borderColor:"#2563eb",
+borderWidth:2,
+tension:0.3
+}]
+},
+options:{
+responsive:true,
+maintainAspectRatio:false,
+plugins:{
+legend:{display:type==="doughnut"||type==="pie"}
+}
+}
+});
 }
 
 async function loadData(){
- try{
-  const response=await fetch("data/Sample%20-%20Superstore.csv");
-  if(!response.ok) throw new Error("CSV file not found. Check the data folder and filename.");
-  const buffer=await response.arrayBuffer();
-  const csv=new TextDecoder("windows-1252").decode(buffer);
-  const parsed=Papa.parse(csv,{header:true,skipEmptyLines:true,dynamicTyping:true});
-  const rows=parsed.data.filter(r=>r["Order ID"] && r["Sales"]!==undefined);
-  if(!rows.length) throw new Error("No dataset records found.");
+try{
 
-  const sales=sum(rows,"Sales");
-  const profit=sum(rows,"Profit");
-  const orders=new Set(rows.map(r=>r["Order ID"])).size;
+// CSV is in the main repository folder
+const response=await fetch("Sample%20-%20Superstore.csv");
 
-  document.getElementById("sales").textContent=money(sales);
-  document.getElementById("profit").textContent=money(profit);
-  document.getElementById("orders").textContent=orders.toLocaleString("en-IN");
-  document.getElementById("aov").textContent=money(sales/orders);
-  document.getElementById("records").textContent=rows.length.toLocaleString("en-IN");
-
-  const categorySales=groupSum(rows,"Category","Sales");
-  const categoryProfit=groupSum(rows,"Category","Profit");
-  const regionSales=groupSum(rows,"Region","Sales");
-
-  makeChart("categoryChart","doughnut",Object.keys(categorySales),Object.values(categorySales),"Sales");
-  makeChart("profitChart","bar",Object.keys(categoryProfit),Object.values(categoryProfit),"Profit");
-
-  const monthly=Array(12).fill(0);
-  rows.forEach(r=>{
-   const parts=String(r["Order Date"]).split("/");
-   const month=Number(parts[0])-1;
-   if(month>=0 && month<12) monthly[month]+=Number(r["Sales"])||0;
-  });
-  const months=["Jan","Feb","Mar","Apr","May","Jun","Jul","Aug","Sep","Oct","Nov","Dec"];
-  makeChart("monthlyChart","line",months,monthly,"Monthly Sales");
-
-  makeChart("regionChart","bar",Object.keys(regionSales),Object.values(regionSales),"Regional Sales");
-
-  makeChart("overviewChart","bar",
-   ["Total Sales","Total Profit"],[sales,profit],"Amount");
-
-  document.getElementById("status").textContent=
-   "Dataset loaded successfully: "+rows.length.toLocaleString("en-IN")+" records analysed.";
- }catch(error){
-  document.getElementById("status").textContent="Dataset loading failed: "+error.message;
-  document.getElementById("status").style.background="#fee2e2";
-  console.error(error);
- }
+if(!response.ok){
+throw new Error("CSV file not found. Check the filename.");
 }
+
+const buffer=await response.arrayBuffer();
+const csv=new TextDecoder("windows-1252").decode(buffer);
+
+const parsed=Papa.parse(csv,{
+header:true,
+skipEmptyLines:true,
+dynamicTyping:true
+});
+
+const rows=parsed.data.filter(r=>r["Order ID"] && r["Sales"]!==undefined);
+
+if(!rows.length){
+throw new Error("No dataset records found.");
+}
+
+const sales=sum(rows,"Sales");
+const profit=sum(rows,"Profit");
+const orders=new Set(rows.map(r=>r["Order ID"])).size;
+
+document.getElementById("sales").textContent=money(sales);
+document.getElementById("profit").textContent=money(profit);
+document.getElementById("orders").textContent=orders.toLocaleString("en-IN");
+document.getElementById("aov").textContent=money(sales/orders);
+document.getElementById("records").textContent=rows.length.toLocaleString("en-IN");
+
+const categorySales=groupSum(rows,"Category","Sales");
+const categoryProfit=groupSum(rows,"Category","Profit");
+const regionSales=groupSum(rows,"Region","Sales");
+
+makeChart("categoryChart","doughnut",
+Object.keys(categorySales),Object.values(categorySales),"Sales");
+
+makeChart("profitChart","bar",
+Object.keys(categoryProfit),Object.values(categoryProfit),"Profit");
+
+const monthly=Array(12).fill(0);
+
+rows.forEach(r=>{
+const parts=String(r["Order Date"]).split("/");
+const month=Number(parts[0])-1;
+if(month>=0 && month<12){
+monthly[month]+=Number(r["Sales"])||0;
+}
+});
+
+const months=["Jan","Feb","Mar","Apr","May","Jun","Jul","Aug","Sep","Oct","Nov","Dec"];
+
+makeChart("monthlyChart","line",months,monthly,"Monthly Sales");
+
+makeChart("regionChart","bar",
+Object.keys(regionSales),Object.values(regionSales),"Regional Sales");
+
+makeChart("overviewChart","bar",
+["Total Sales","Total Profit"],[sales,profit],"Amount");
+
+document.getElementById("status").textContent=
+"Dataset loaded successfully: "+rows.length.toLocaleString("en-IN")+" records analysed.";
+
+}catch(error){
+
+document.getElementById("status").textContent=
+"Dataset loading failed: "+error.message;
+
+document.getElementById("status").style.background="#fee2e2";
+console.error(error);
+
+}
+}
+
 loadData();
 </script>
 </body>
