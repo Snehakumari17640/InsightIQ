@@ -18,9 +18,7 @@ I will use Python, SQL, and data visualization tools to turn raw data into usefu
 - HTML – Structure and content of the project website.
 - Present the results through a dashboard.
 
-## Technologies Used
 
-## Technologies Used
 ## Technologies Used
 
 - Python – Used for data analysis and processing.
