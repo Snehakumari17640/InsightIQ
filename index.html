@@ -17,15 +17,19 @@ header h1{font-size:30px;margin-bottom:8px}
 header p{color:#cbd5e1}
 .container{max-width:1200px;margin:auto;padding:28px 20px}
 .status{padding:13px;background:#e8f1ff;border-radius:8px;margin-bottom:22px;font-size:14px}
+.filters{display:flex;gap:15px;flex-wrap:wrap;background:white;padding:20px;border-radius:12px;margin-bottom:22px;box-shadow:0 3px 15px #1720330d}
+.filters label{font-size:13px;color:#475569;display:block;margin-bottom:7px}
+.filters select,.filters input{padding:10px;border:1px solid #cbd5e1;border-radius:7px;min-width:150px}
+.filters button{background:#183b65;color:white;border:0;padding:10px 18px;border-radius:7px;cursor:pointer}
 .kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:16px;margin-bottom:24px}
 .card,.chart-card{background:white;padding:22px;border-radius:12px;box-shadow:0 3px 15px #1720330d}
 .card p{color:#64748b;font-size:14px}
-.card h2{font-size:27px;margin-top:12px;color:#183b65}
+.card h2{font-size:25px;margin-top:12px;color:#183b65}
 .charts{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:20px}
 .chart-card h3{margin-bottom:18px;font-size:17px}
 .chart-wrap{height:270px}
 .links{display:flex;gap:12px;flex-wrap:wrap;margin:25px 0}
-.links a,.dashboard-link{background:#183b65;color:white;text-decoration:none;padding:12px 18px;border-radius:7px;display:inline-block}
+.links a{background:#183b65;color:white;text-decoration:none;padding:12px 18px;border-radius:7px}
 footer{text-align:center;color:#64748b;padding:25px}
 @media(max-width:700px){.charts{grid-template-columns:1fr}}
 </style>
@@ -38,7 +42,32 @@ footer{text-align:center;color:#64748b;padding:25px}
 </header>
 
 <main class="container">
+
 <div class="status" id="status">Loading Superstore dataset...</div>
+
+<section class="filters">
+<div>
+<label for="startDate">Start Date</label>
+<input type="date" id="startDate">
+</div>
+<div>
+<label for="endDate">End Date</label>
+<input type="date" id="endDate">
+</div>
+<div>
+<label for="categoryFilter">Category</label>
+<select id="categoryFilter">
+<option value="All">All Categories</option>
+<option value="Furniture">Furniture</option>
+<option value="Office Supplies">Office Supplies</option>
+<option value="Technology">Technology</option>
+</select>
+</div>
+<div style="align-self:end">
+<button onclick="applyFilters()">Apply Filters</button>
+<button onclick="resetFilters()" style="background:#64748b">Reset</button>
+</div>
+</section>
 
 <section class="kpis">
 <div class="card"><p>Total Sales</p><h2 id="sales">Loading...</h2></div>
@@ -76,25 +105,28 @@ footer{text-align:center;color:#64748b;padding:25px}
 <p style="margin:15px 0;color:#64748b">
 Explore the original InsightIQ Sales Analytics Dashboard created using Microsoft Power BI.
 </p>
-<a class="dashboard-link"
-href="InsightIQ_Dashboard.pdf" target="_blank">
+<a href="InsightIQ_Dashboard.pdf" target="_blank"
+style="display:inline-block;background:#183b65;color:white;padding:12px 20px;text-decoration:none;border-radius:7px">
 View Power BI Dashboard (PDF)
 </a>
-<p style="margin-top:12px;font-size:12px;color:#64748b">
-PDF report preview. Live Power BI access depends on sharing permissions.
-</p>
 </section>
 
 <div class="links">
 <a href="https://github.com/Snehakumari17640/InsightIQ" target="_blank">GitHub Project</a>
 <a href="https://app.powerbi.com/links/ha49gMh5OA?ctid=f471b67a-c3c8-44df-8d36-5652865ad709&pbi_source=linkShare" target="_blank">Open Power BI</a>
 </div>
+
 </main>
 
 <footer>InsightIQ | Data Analytics Project</footer>
 
 <script>
-const money=n=>"₹"+Number(n).toLocaleString("en-IN",{maximumFractionDigits:0});
+let allRows=[];
+let charts={};
+
+function money(n){
+return "₹"+Number(n).toLocaleString("en-IN",{maximumFractionDigits:0});
+}
 
 function sum(rows,key){
 return rows.reduce((total,row)=>total+(Number(row[key])||0),0);
@@ -109,8 +141,16 @@ result[name]=(result[name]||0)+(Number(row[key])||0);
 return result;
 }
 
+function parseDate(value){
+const parts=String(value).split("/");
+if(parts.length!==3)return null;
+return new Date(Number(parts[2]),Number(parts[0])-1,Number(parts[1]));
+}
+
 function makeChart(id,type,labels,data,label){
-new Chart(document.getElementById(id),{
+if(charts[id])charts[id].destroy();
+
+charts[id]=new Chart(document.getElementById(id),{
 type:type,
 data:{
 labels:labels,
@@ -126,25 +166,12 @@ tension:0.3
 options:{
 responsive:true,
 maintainAspectRatio:false,
-plugins:{legend:{display:type==="doughnut"||type==="pie"}}
+plugins:{legend:{display:type==="doughnut"}}
 }
 });
 }
 
-async function loadData(){
-try{
-const response=await fetch("Sample%20-%20Superstore.csv");
-if(!response.ok)throw new Error("CSV file not found. Check filename.");
-
-const buffer=await response.arrayBuffer();
-const csv=new TextDecoder("windows-1252").decode(buffer);
-
-const parsed=Papa.parse(csv,{
-header:true,skipEmptyLines:true,dynamicTyping:true
-});
-
-const rows=parsed.data.filter(r=>r["Order ID"]&&r["Sales"]!==undefined);
-if(!rows.length)throw new Error("No dataset records found.");
+function updateDashboard(rows){
 
 const sales=sum(rows,"Sales");
 const profit=sum(rows,"Profit");
@@ -153,7 +180,7 @@ const orders=new Set(rows.map(r=>r["Order ID"])).size;
 document.getElementById("sales").textContent=money(sales);
 document.getElementById("profit").textContent=money(profit);
 document.getElementById("orders").textContent=orders.toLocaleString("en-IN");
-document.getElementById("aov").textContent=money(sales/orders);
+document.getElementById("aov").textContent=money(orders?sales/orders:0);
 document.getElementById("records").textContent=rows.length.toLocaleString("en-IN");
 
 const categorySales=groupSum(rows,"Category","Sales");
@@ -166,24 +193,103 @@ Object.keys(categorySales),Object.values(categorySales),"Sales");
 makeChart("profitChart","bar",
 Object.keys(categoryProfit),Object.values(categoryProfit),"Profit");
 
-const monthly=Array(12).fill(0);
+const monthly={};
 rows.forEach(r=>{
-const parts=String(r["Order Date"]).split("/");
-const month=Number(parts[0])-1;
-if(month>=0&&month<12)monthly[month]+=Number(r["Sales"])||0;
+const date=parseDate(r["Order Date"]);
+if(date){
+const key=date.getFullYear()+"-"+String(date.getMonth()+1).padStart(2,"0");
+monthly[key]=(monthly[key]||0)+(Number(r["Sales"])||0);
+}
 });
 
-const months=["Jan","Feb","Mar","Apr","May","Jun","Jul","Aug","Sep","Oct","Nov","Dec"];
+const monthKeys=Object.keys(monthly).sort();
 
-makeChart("monthlyChart","line",months,monthly,"Monthly Sales");
-makeChart("regionChart","bar",Object.keys(regionSales),Object.values(regionSales),"Regional Sales");
-makeChart("overviewChart","bar",["Total Sales","Total Profit"],[sales,profit],"Amount");
+makeChart("monthlyChart","line",
+monthKeys,monthKeys.map(k=>monthly[k]),"Monthly Sales");
+
+makeChart("regionChart","bar",
+Object.keys(regionSales),Object.values(regionSales),"Regional Sales");
+
+makeChart("overviewChart","bar",
+["Total Sales","Total Profit"],[sales,profit],"Amount");
+}
+
+function applyFilters(){
+
+const start=document.getElementById("startDate").value;
+const end=document.getElementById("endDate").value;
+const category=document.getElementById("categoryFilter").value;
+
+if(start&&end&&start>end){
+alert("Start date cannot be after end date.");
+return;
+}
+
+const filtered=allRows.filter(row=>{
+const date=parseDate(row["Order Date"]);
+if(!date)return false;
+
+const dateString=date.getFullYear()+"-"+String(date.getMonth()+1).padStart(2,"0")+"-"+String(date.getDate()).padStart(2,"0");
+
+const dateMatch=(!start||dateString>=start)&&(!end||dateString<=end);
+const categoryMatch=category==="All"||row["Category"]===category;
+
+return dateMatch&&categoryMatch;
+});
+
+updateDashboard(filtered);
 
 document.getElementById("status").textContent=
-"Dataset loaded successfully: "+rows.length.toLocaleString("en-IN")+" records analysed.";
+"Showing "+filtered.length.toLocaleString("en-IN")+" filtered records.";
+}
+
+function resetFilters(){
+document.getElementById("startDate").value="";
+document.getElementById("endDate").value="";
+document.getElementById("categoryFilter").value="All";
+updateDashboard(allRows);
+document.getElementById("status").textContent=
+"Showing all "+allRows.length.toLocaleString("en-IN")+" records.";
+}
+
+async function loadData(){
+try{
+const response=await fetch("Sample%20-%20Superstore.csv");
+
+if(!response.ok)throw new Error("CSV file not found. Check filename.");
+
+const buffer=await response.arrayBuffer();
+const csv=new TextDecoder("windows-1252").decode(buffer);
+
+const parsed=Papa.parse(csv,{
+header:true,
+skipEmptyLines:true,
+dynamicTyping:true
+});
+
+allRows=parsed.data.filter(r=>r["Order ID"]&&r["Sales"]!==undefined);
+
+if(!allRows.length)throw new Error("No dataset records found.");
+
+updateDashboard(allRows);
+
+const dates=allRows.map(r=>parseDate(r["Order Date"])).filter(Boolean);
+const minDate=new Date(Math.min(...dates));
+const maxDate=new Date(Math.max(...dates));
+
+const formatDate=d=>d.getFullYear()+"-"+String(d.getMonth()+1).padStart(2,"0")+"-"+String(d.getDate()).padStart(2,"0");
+
+document.getElementById("startDate").min=formatDate(minDate);
+document.getElementById("startDate").max=formatDate(maxDate);
+document.getElementById("endDate").min=formatDate(minDate);
+document.getElementById("endDate").max=formatDate(maxDate);
+
+document.getElementById("status").textContent=
+"Dataset loaded successfully: "+allRows.length.toLocaleString("en-IN")+" records analysed.";
 
 }catch(error){
-document.getElementById("status").textContent="Dataset loading failed: "+error.message;
+document.getElementById("status").textContent=
+"Dataset loading failed: "+error.message;
 document.getElementById("status").style.background="#fee2e2";
 console.error(error);
 }
