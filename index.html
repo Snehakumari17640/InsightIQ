@@ -25,7 +25,7 @@ header p{color:#cbd5e1}
 .chart-card h3{margin-bottom:18px;font-size:17px}
 .chart-wrap{height:270px}
 .links{display:flex;gap:12px;flex-wrap:wrap;margin:25px 0}
-.links a{background:#183b65;color:white;text-decoration:none;padding:12px 18px;border-radius:7px}
+.links a,.dashboard-link{background:#183b65;color:white;text-decoration:none;padding:12px 18px;border-radius:7px;display:inline-block}
 footer{text-align:center;color:#64748b;padding:25px}
 @media(max-width:700px){.charts{grid-template-columns:1fr}}
 </style>
@@ -38,7 +38,6 @@ footer{text-align:center;color:#64748b;padding:25px}
 </header>
 
 <main class="container">
-
 <div class="status" id="status">Loading Superstore dataset...</div>
 
 <section class="kpis">
@@ -54,56 +53,48 @@ footer{text-align:center;color:#64748b;padding:25px}
 <h3>Sales by Category</h3>
 <div class="chart-wrap"><canvas id="categoryChart"></canvas></div>
 </div>
-
 <div class="chart-card">
 <h3>Profit by Category</h3>
 <div class="chart-wrap"><canvas id="profitChart"></canvas></div>
 </div>
-
 <div class="chart-card">
 <h3>Monthly Sales Trend</h3>
 <div class="chart-wrap"><canvas id="monthlyChart"></canvas></div>
 </div>
-
 <div class="chart-card">
 <h3>Sales by Region</h3>
 <div class="chart-wrap"><canvas id="regionChart"></canvas></div>
 </div>
-
 <div class="chart-card">
 <h3>Sales and Profit Overview</h3>
 <div class="chart-wrap"><canvas id="overviewChart"></canvas></div>
 </div>
 </section>
-<section class="chart-card" style="margin-top:30px;text-align:center;">
-  <h2>Power BI Dashboard</h2>
-  <p style="margin:15px 0;color:#64748b;">
-    Explore the original InsightIQ Sales Analytics Dashboard
-    created using Microsoft Power BI.
-  </p>
 
-  <a href="https://app.powerbi.com/links/ha49gMh5OA?ctid=f471b67a-c3c8-44df-8d36-5652865ad709&pbi_source=linkShare"
-     target="_blank"
-     style="display:inline-block;background:#183b65;color:white;
-     padding:12px 20px;text-decoration:none;border-radius:7px;">
-     Open Power BI Dashboard
-  </a>
-
-  <p style="margin-top:12px;font-size:12px;color:#64748b;">
-    Report access depends on Power BI sharing permissions.
-  </p>
+<section class="chart-card" style="margin-top:30px;text-align:center">
+<h2>Power BI Dashboard</h2>
+<p style="margin:15px 0;color:#64748b">
+Explore the original InsightIQ Sales Analytics Dashboard created using Microsoft Power BI.
+</p>
+<a class="dashboard-link"
+href="InsightIQ_Dashboard.pdf" target="_blank">
+View Power BI Dashboard (PDF)
+</a>
+<p style="margin-top:12px;font-size:12px;color:#64748b">
+PDF report preview. Live Power BI access depends on sharing permissions.
+</p>
 </section>
+
 <div class="links">
 <a href="https://github.com/Snehakumari17640/InsightIQ" target="_blank">GitHub Project</a>
-<a href="https://app.powerbi.com/links/ha49gMh5OA?ctid=f471b67a-c3c8-44df-8d36-5652865ad709&pbi_source=linkShare" target="_blank">Power BI Dashboard</a>
+<a href="https://app.powerbi.com/links/ha49gMh5OA?ctid=f471b67a-c3c8-44df-8d36-5652865ad709&pbi_source=linkShare" target="_blank">Open Power BI</a>
 </div>
-
 </main>
 
 <footer>InsightIQ | Data Analytics Project</footer>
 
 <script>
-const money = n => "₹" + Number(n).toLocaleString("en-IN",{maximumFractionDigits:0});
+const money=n=>"₹"+Number(n).toLocaleString("en-IN",{maximumFractionDigits:0});
 
 function sum(rows,key){
 return rows.reduce((total,row)=>total+(Number(row[key])||0),0);
@@ -135,37 +126,25 @@ tension:0.3
 options:{
 responsive:true,
 maintainAspectRatio:false,
-plugins:{
-legend:{display:type==="doughnut"||type==="pie"}
-}
+plugins:{legend:{display:type==="doughnut"||type==="pie"}}
 }
 });
 }
 
 async function loadData(){
 try{
-
-// CSV is in the main repository folder
 const response=await fetch("Sample%20-%20Superstore.csv");
-
-if(!response.ok){
-throw new Error("CSV file not found. Check the filename.");
-}
+if(!response.ok)throw new Error("CSV file not found. Check filename.");
 
 const buffer=await response.arrayBuffer();
 const csv=new TextDecoder("windows-1252").decode(buffer);
 
 const parsed=Papa.parse(csv,{
-header:true,
-skipEmptyLines:true,
-dynamicTyping:true
+header:true,skipEmptyLines:true,dynamicTyping:true
 });
 
-const rows=parsed.data.filter(r=>r["Order ID"] && r["Sales"]!==undefined);
-
-if(!rows.length){
-throw new Error("No dataset records found.");
-}
+const rows=parsed.data.filter(r=>r["Order ID"]&&r["Sales"]!==undefined);
+if(!rows.length)throw new Error("No dataset records found.");
 
 const sales=sum(rows,"Sales");
 const profit=sum(rows,"Profit");
@@ -188,36 +167,25 @@ makeChart("profitChart","bar",
 Object.keys(categoryProfit),Object.values(categoryProfit),"Profit");
 
 const monthly=Array(12).fill(0);
-
 rows.forEach(r=>{
 const parts=String(r["Order Date"]).split("/");
 const month=Number(parts[0])-1;
-if(month>=0 && month<12){
-monthly[month]+=Number(r["Sales"])||0;
-}
+if(month>=0&&month<12)monthly[month]+=Number(r["Sales"])||0;
 });
 
 const months=["Jan","Feb","Mar","Apr","May","Jun","Jul","Aug","Sep","Oct","Nov","Dec"];
 
 makeChart("monthlyChart","line",months,monthly,"Monthly Sales");
-
-makeChart("regionChart","bar",
-Object.keys(regionSales),Object.values(regionSales),"Regional Sales");
-
-makeChart("overviewChart","bar",
-["Total Sales","Total Profit"],[sales,profit],"Amount");
+makeChart("regionChart","bar",Object.keys(regionSales),Object.values(regionSales),"Regional Sales");
+makeChart("overviewChart","bar",["Total Sales","Total Profit"],[sales,profit],"Amount");
 
 document.getElementById("status").textContent=
 "Dataset loaded successfully: "+rows.length.toLocaleString("en-IN")+" records analysed.";
 
 }catch(error){
-
-document.getElementById("status").textContent=
-"Dataset loading failed: "+error.message;
-
+document.getElementById("status").textContent="Dataset loading failed: "+error.message;
 document.getElementById("status").style.background="#fee2e2";
 console.error(error);
-
 }
 }
 
