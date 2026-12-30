@@ -4,7 +4,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>InsightIQ | Interactive Sales Analytics</title>
+<title>InsightIQ | Sales Analytics Platform</title>
 <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
 
 <style>
@@ -13,6 +13,7 @@
   padding: 0;
   box-sizing: border-box;
   font-family: 'Segoe UI', Arial, sans-serif;
+  scroll-behavior: smooth;
 }
 
 body {
@@ -22,14 +23,14 @@ body {
 
 nav {
   background: white;
-  padding: 18px 7%;
+  padding: 18px 8%;
   display: flex;
   justify-content: space-between;
   align-items: center;
   position: sticky;
   top: 0;
   z-index: 10;
-  box-shadow: 0 2px 12px #17243b12;
+  box-shadow: 0 2px 15px #17243b0d;
 }
 
 .logo {
@@ -47,25 +48,25 @@ nav a {
 }
 
 .hero {
-  padding: 75px 8%;
+  padding: 85px 8%;
   text-align: center;
-  background: linear-gradient(120deg,#e8efff,#f9fbff);
+  background: linear-gradient(120deg,#e8efff,#f8faff);
 }
 
 .tag {
   display: inline-block;
+  padding: 9px 18px;
   background: #dce7ff;
   color: #2856d7;
-  padding: 9px 18px;
-  border-radius: 25px;
+  border-radius: 30px;
   font-size: 12px;
   font-weight: 700;
-  margin-bottom: 22px;
+  margin-bottom: 23px;
 }
 
 .hero h1 {
-  font-size: clamp(38px,6vw,60px);
-  margin-bottom: 18px;
+  font-size: clamp(38px,6vw,62px);
+  margin-bottom: 20px;
 }
 
 .hero h1 span {
@@ -77,12 +78,13 @@ nav a {
   margin: auto;
   color: #65728a;
   line-height: 1.8;
+  font-size: 16px;
 }
 
 .btn {
   display: inline-block;
-  margin: 24px 6px 0;
-  padding: 13px 23px;
+  margin: 25px 6px 0;
+  padding: 14px 24px;
   background: #2856d7;
   color: white;
   text-decoration: none;
@@ -93,7 +95,7 @@ nav a {
 
 .btn:hover {
   background: #193da8;
-  transform: translateY(-2px);
+  transform: translateY(-3px);
 }
 
 .btn.outline {
@@ -103,39 +105,41 @@ nav a {
 }
 
 section {
-  padding: 65px 8%;
+  padding: 70px 8%;
 }
 
 .heading {
   text-align: center;
-  font-size: 30px;
-  margin-bottom: 10px;
+  font-size: 31px;
+  margin-bottom: 12px;
 }
 
 .subheading {
   text-align: center;
   color: #78849a;
-  margin-bottom: 35px;
+  margin-bottom: 38px;
 }
 
-.stats {
-  display: grid;
-  grid-template-columns: repeat(auto-fit,minmax(200px,1fr));
-  gap: 20px;
+.card, .stat, .chart-card {
+  background: white;
+  border: 1px solid #e8edf5;
+  border-radius: 15px;
+  box-shadow: 0 7px 25px #17243b08;
 }
 
 .stat {
-  background: white;
-  padding: 25px;
-  border: 1px solid #e8edf5;
-  border-radius: 13px;
-  box-shadow: 0 5px 20px #17243b08;
+  padding: 26px;
+  transition: .3s;
+}
+
+.stat:hover {
+  transform: translateY(-5px);
 }
 
 .stat h2 {
   color: #2856d7;
   font-size: 29px;
-  margin-bottom: 8px;
+  margin-bottom: 9px;
 }
 
 .stat p {
@@ -145,30 +149,33 @@ section {
 .stat small {
   display: block;
   color: #929db0;
-  margin-top: 9px;
+  margin-top: 8px;
+}
+
+.stats {
+  display: grid;
+  grid-template-columns: repeat(auto-fit,minmax(200px,1fr));
+  gap: 20px;
+}
+
+.card {
+  padding: 25px;
+}
+
+.card h3 {
+  color: #2856d7;
+  margin-bottom: 12px;
+}
+
+.card p {
+  color: #748097;
+  line-height: 1.7;
 }
 
 .cards {
   display: grid;
   grid-template-columns: repeat(auto-fit,minmax(210px,1fr));
   gap: 20px;
-}
-
-.card {
-  background: white;
-  padding: 25px;
-  border: 1px solid #e8edf5;
-  border-radius: 13px;
-}
-
-.card h3 {
-  color: #2856d7;
-  margin-bottom: 10px;
-}
-
-.card p {
-  color: #748097;
-  line-height: 1.7;
 }
 
 .dashboard {
@@ -182,23 +189,19 @@ section {
 }
 
 .chart-card {
-  background: white;
   padding: 25px;
-  border-radius: 15px;
-  border: 1px solid #e5eaf3;
   min-width: 0;
-  box-shadow: 0 5px 20px #17243b08;
 }
 
 .chart-card h3 {
   margin-bottom: 20px;
-  color: #263b60;
   font-size: 17px;
+  color: #263b60;
 }
 
 .chart-wrap {
-  position: relative;
   height: 280px;
+  position: relative;
 }
 
 .full-chart {
@@ -214,21 +217,21 @@ section {
 
 .dashboard-link {
   text-align: center;
-  margin-top: 35px;
+  margin-top: 40px;
 }
 
 .tech {
   display: flex;
   flex-wrap: wrap;
   justify-content: center;
-  gap: 13px;
+  gap: 14px;
 }
 
 .tech span {
   background: white;
   border: 1px solid #dce5f5;
-  padding: 12px 20px;
-  border-radius: 8px;
+  padding: 13px 21px;
+  border-radius: 9px;
   color: #2856d7;
   font-weight: 600;
 }
@@ -236,13 +239,13 @@ section {
 footer {
   background: #17243b;
   color: white;
-  padding: 32px;
+  padding: 35px;
   text-align: center;
 }
 
 footer p {
   color: #bdc8dc;
-  margin-top: 9px;
+  margin-top: 10px;
   font-size: 14px;
 }
 
@@ -258,7 +261,7 @@ footer p {
   }
 
   section {
-    padding: 48px 6%;
+    padding: 50px 6%;
   }
 
   .chart-grid {
@@ -279,21 +282,24 @@ footer p {
   <div>
     <a href="#about">About</a>
     <a href="#insights">Insights</a>
-    <a href="#dashboard">Charts</a>
+    <a href="#dashboard">Dashboard</a>
     <a href="#technology">Tech Stack</a>
   </div>
 </nav>
 
 <header class="hero">
   <div class="tag">BUSINESS INTELLIGENCE PROJECT</div>
+
   <h1>Welcome to <span>InsightIQ</span></h1>
+
   <p>
     Transforming raw business data into meaningful insights
-    through data analysis, business intelligence and interactive
-    visualizations.
+    through Python data analysis, business intelligence
+    and interactive visualizations.
   </p>
 
-  <a class="btn" href="#dashboard">Explore Analytics</a>
+  <a class="btn" href="#dashboard">Explore Dashboard</a>
+
   <a class="btn outline"
      href="https://github.com/Snehakumari17640/InsightIQ"
      target="_blank" rel="noopener">
@@ -308,10 +314,10 @@ footer p {
   <div class="card">
     <p>
       InsightIQ is a Business Intelligence and Sales Analytics
-      project developed using the Sample Superstore dataset.
+      platform developed using the Sample Superstore dataset.
       It explores sales performance, profitability, customer
-      behaviour, product trends and business performance
-      using Python and Power BI.
+      behaviour, product trends and regional performance
+      through Python data analysis and Power BI dashboards.
     </p>
   </div>
 </section>
@@ -321,14 +327,15 @@ footer p {
   <p class="subheading">Key metrics from the Superstore dataset</p>
 
   <div class="stats">
+
     <div class="stat">
-      <h2>2.30M</h2>
+      <h2>$2.30M</h2>
       <p>Total Sales</p>
       <small>Overall revenue</small>
     </div>
 
     <div class="stat">
-      <h2>286.40K</h2>
+      <h2>$286.40K</h2>
       <p>Total Profit</p>
       <small>Overall profit</small>
     </div>
@@ -344,6 +351,7 @@ footer p {
       <p>Dataset Records</p>
       <small>Rows analyzed</small>
     </div>
+
   </div>
 </section>
 
@@ -352,14 +360,15 @@ footer p {
   <p class="subheading">Exploring business performance through data</p>
 
   <div class="cards">
+
     <div class="card">
       <h3>Sales Analysis</h3>
-      <p>Analyzed sales across product categories and business segments.</p>
+      <p>Analyzed sales across categories, regions and time periods.</p>
     </div>
 
     <div class="card">
       <h3>Profit Analysis</h3>
-      <p>Explored profit contribution across product categories.</p>
+      <p>Explored profitability across products and categories.</p>
     </div>
 
     <div class="card">
@@ -371,13 +380,26 @@ footer p {
       <h3>Product Analysis</h3>
       <p>Identified product categories and sub-category performance.</p>
     </div>
+
+    <div class="card">
+      <h3>Trend Analysis</h3>
+      <p>Studied monthly and yearly sales patterns.</p>
+    </div>
+
+    <div class="card">
+      <h3>Business Intelligence</h3>
+      <p>Presented business findings through Power BI dashboards.</p>
+    </div>
+
   </div>
 </section>
 
 <section class="dashboard" id="dashboard">
+
   <h2 class="heading">Sales Analytics Dashboard</h2>
+
   <p class="subheading">
-    Interactive visualizations based on analyzed dataset aggregates
+    Interactive charts based on analyzed Superstore dataset aggregates
   </p>
 
   <div class="chart-grid">
@@ -387,9 +409,7 @@ footer p {
       <div class="chart-wrap">
         <canvas id="salesChart"></canvas>
       </div>
-      <p class="chart-note">
-        Total sales contribution of each product category.
-      </p>
+      <p class="chart-note">Sales contribution by product category.</p>
     </div>
 
     <div class="chart-card">
@@ -397,18 +417,34 @@ footer p {
       <div class="chart-wrap">
         <canvas id="profitChart"></canvas>
       </div>
-      <p class="chart-note">
-        Comparison of profit generated by each category.
-      </p>
+      <p class="chart-note">Profit contribution across categories.</p>
     </div>
 
     <div class="chart-card full-chart">
-      <h3>Category Sales Comparison</h3>
+      <h3>Sales and Profit Comparison</h3>
       <div class="chart-wrap">
         <canvas id="comparisonChart"></canvas>
       </div>
+      <p class="chart-note">Comparison of sales and profit by category.</p>
+    </div>
+
+    <div class="chart-card">
+      <h3>Monthly Sales Trend</h3>
+      <div class="chart-wrap">
+        <canvas id="monthlyChart"></canvas>
+      </div>
       <p class="chart-note">
-        Interactive comparison of sales across all three categories.
+        Monthly sales trend using the analyzed annual monthly totals.
+      </p>
+    </div>
+
+    <div class="chart-card">
+      <h3>Regional Sales Analysis</h3>
+      <div class="chart-wrap">
+        <canvas id="regionChart"></canvas>
+      </div>
+      <p class="chart-note">
+        Sales comparison across four business regions.
       </p>
     </div>
 
@@ -416,8 +452,9 @@ footer p {
 
   <div class="dashboard-link">
     <h3>Explore the Complete Power BI Report</h3>
+
     <p class="subheading">
-      Open the full report for additional dashboard views.
+      View the full interactive business intelligence report.
     </p>
 
     <a class="btn"
@@ -426,11 +463,15 @@ footer p {
        Open Power BI Dashboard
     </a>
   </div>
+
 </section>
 
 <section id="technology">
   <h2 class="heading">Technologies Used</h2>
-  <p class="subheading">Tools used to build and analyze InsightIQ</p>
+
+  <p class="subheading">
+    Tools and technologies used in the project
+  </p>
 
   <div class="tech">
     <span>Python</span>
@@ -454,19 +495,20 @@ footer p {
 </footer>
 
 <script>
-const categoryLabels = [
+
+const categories = [
   'Technology',
   'Furniture',
   'Office Supplies'
 ];
 
-const salesData = [
+const sales = [
   836154.03,
   741999.80,
   719047.03
 ];
 
-const profitData = [
+const profits = [
   145454.95,
   18451.27,
   122490.80
@@ -475,13 +517,18 @@ const profitData = [
 Chart.defaults.font.family = 'Segoe UI, Arial, sans-serif';
 Chart.defaults.color = '#65728a';
 
+const money = value =>
+  '$' + Number(value).toLocaleString('en-US', {
+    maximumFractionDigits: 0
+  });
+
 new Chart(document.getElementById('salesChart'), {
   type: 'bar',
   data: {
-    labels: categoryLabels,
+    labels: categories,
     datasets: [{
-      label: 'Sales ($)',
-      data: salesData,
+      label: 'Sales',
+      data: sales,
       backgroundColor: ['#2856d7','#6388ed','#9bb4f5'],
       borderRadius: 7
     }]
@@ -493,8 +540,7 @@ new Chart(document.getElementById('salesChart'), {
       legend: { display: false },
       tooltip: {
         callbacks: {
-          label: context =>
-            '$' + context.parsed.y.toLocaleString('en-US')
+          label: context => money(context.parsed.y)
         }
       }
     },
@@ -502,7 +548,7 @@ new Chart(document.getElementById('salesChart'), {
       y: {
         beginAtZero: true,
         ticks: {
-          callback: value => '$' + (value / 1000) + 'K'
+          callback: value => '$' + (value / 1000).toFixed(0) + 'K'
         }
       }
     }
@@ -512,11 +558,11 @@ new Chart(document.getElementById('salesChart'), {
 new Chart(document.getElementById('profitChart'), {
   type: 'doughnut',
   data: {
-    labels: categoryLabels,
+    labels: categories,
     datasets: [{
-      data: profitData,
+      data: profits,
       backgroundColor: ['#2856d7','#e7a64a','#69b99a'],
-      borderWidth: 2,
+      borderWidth: 3,
       borderColor: '#ffffff'
     }]
   },
@@ -530,8 +576,7 @@ new Chart(document.getElementById('profitChart'), {
       tooltip: {
         callbacks: {
           label: context =>
-            context.label + ': $' +
-            context.parsed.toLocaleString('en-US')
+            context.label + ': ' + money(context.parsed)
         }
       }
     }
@@ -541,35 +586,125 @@ new Chart(document.getElementById('profitChart'), {
 new Chart(document.getElementById('comparisonChart'), {
   type: 'bar',
   data: {
-    labels: categoryLabels,
+    labels: categories,
+    datasets: [
+      {
+        label: 'Sales',
+        data: sales,
+        backgroundColor: '#5278df',
+        borderRadius: 6
+      },
+      {
+        label: 'Profit',
+        data: profits,
+        backgroundColor: '#e6a34c',
+        borderRadius: 6
+      }
+    ]
+  },
+  options: {
+    responsive: true,
+    maintainAspectRatio: false,
+    plugins: {
+      legend: {
+        position: 'bottom'
+      }
+    },
+    scales: {
+      y: {
+        beginAtZero: true,
+        ticks: {
+          callback: value => '$' + (value / 1000).toFixed(0) + 'K'
+        }
+      }
+    }
+  }
+});
+
+new Chart(document.getElementById('monthlyChart'), {
+  type: 'line',
+  data: {
+    labels: [
+      'Jan','Feb','Mar','Apr','May','Jun',
+      'Jul','Aug','Sep','Oct','Nov','Dec'
+    ],
     datasets: [{
-      label: 'Sales ($)',
-      data: salesData,
-      backgroundColor: '#5278df',
-      borderRadius: 7
-    }, {
-      label: 'Profit ($)',
-      data: profitData,
-      backgroundColor: '#e6a34c',
-      borderRadius: 7
+      label: 'Monthly Sales',
+      data: [
+        94924.84,59751.25,205005.49,137762.13,
+        155028.81,152718.68,147238.10,159044.06,
+        307649.95,200322.98,352461.07,325293.50
+      ],
+      borderColor: '#2856d7',
+      backgroundColor: '#2856d720',
+      fill: true,
+      tension: 0.35,
+      pointRadius: 4,
+      pointBackgroundColor: '#2856d7'
     }]
   },
   options: {
     responsive: true,
     maintainAspectRatio: false,
     plugins: {
-      legend: { position: 'bottom' }
+      legend: {
+        display: false
+      }
     },
     scales: {
       y: {
         beginAtZero: true,
         ticks: {
-          callback: value => '$' + (value / 1000) + 'K'
+          callback: value => '$' + (value / 1000).toFixed(0) + 'K'
         }
       }
     }
   }
 });
+
+new Chart(document.getElementById('regionChart'), {
+  type: 'bar',
+  data: {
+    labels: ['West','East','Central','South'],
+    datasets: [{
+      label: 'Regional Sales',
+      data: [
+        725457.82,
+        678781.24,
+        501239.89,
+        391721.91
+      ],
+      backgroundColor: [
+        '#2856d7','#6388ed','#91a9eb','#b7c8f5'
+      ],
+      borderRadius: 7
+    }]
+  },
+  options: {
+    indexAxis: 'y',
+    responsive: true,
+    maintainAspectRatio: false,
+    plugins: {
+      legend: {
+        display: false
+      },
+      tooltip: {
+        callbacks: {
+          label: context => money(context.parsed.x)
+        }
+      }
+    },
+    scales: {
+      x: {
+        beginAtZero: true,
+        ticks: {
+          callback: value => '$' + (value / 1000).toFixed(0) + 'K'
+        }
+      }
+    }
+  }
+});
+
 </script>
 
 </body>
