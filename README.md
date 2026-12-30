@@ -1,51 +1,102 @@
-# InsightIQ – Sales Analytics Project
 
-## About the Project
+# InsightIQ – Business Intelligence & Sales Analytics Platform
 
-InsightIQ is a Data Analytics project that I am developing as part of my internship at ReadyNest Corp.
+InsightIQ is a data analytics and business intelligence project developed to analyze Superstore sales data and generate meaningful business insights through interactive dashboards and visualizations.
 
-The purpose of this project is to analyze sales data and understand how a business is performing. By working with sales information, I aim to identify important trends, understand customer behavior, and find out which products and regions perform well.
+## Project Overview
 
-I will use Python, SQL, and data visualization tools to turn raw data into useful business insights.
+The project focuses on analyzing sales, profit, orders, product categories, and regional performance using Python-based data analysis and an interactive dashboard.
 
-## Project Objectives
+## Key Features
 
-- Analyze sales and revenue.
-- Understand monthly sales trends.
-- Identify top-selling products.
-- Analyze customer purchasing patterns.
-- Compare sales across different regions.
-- HTML – Structure and content of the project website.
-- Present the results through a dashboard.
-
+- Interactive sales analytics dashboard
+- Dynamic KPI cards
+- Total Sales and Total Profit analysis
+- Total Orders and Average Order Value
+- Sales by Category
+- Profit by Category
+- Monthly Sales Trend
+- Sales by Region
+- Date Range Filter
+- Product Category Filter
+- Power BI Dashboard report
 
 ## Technologies Used
 
-- Python – Used for data analysis and processing.
-- Pandas – Used for data cleaning, manipulation and analysis.
-- Matplotlib – Used for creating graphs and visualizations.
-- Jupyter Notebook – Used for writing and executing Python code.
-- Power BI – Used for creating interactive business intelligence dashboards.
-- DAX – Used for creating calculated measures such as Total Orders.
-  
-## Project Workflow
+- Python – Data analysis
+- Pandas – Data manipulation
+- NumPy – Numerical operations
+- Matplotlib – Data visualization
+- Seaborn – Statistical visualization
+- SQL – Database query practice
+- Jupyter Notebook – Analysis environment
+- Power BI – Business intelligence dashboard
+- HTML and CSS – Website structure and styling
+- JavaScript – Dashboard functionality
+- Chart.js – Interactive charts
+- PapaParse – CSV data processing
 
-1. Understanding the business problem.
-2. Collecting a suitable sales dataset.
-3. Cleaning and preparing the data.
-4. Performing Exploratory Data Analysis (EDA).
-5. Finding useful patterns and insights.
-6. Creating charts and visualizations.
-7. Building a sales analytics dashboard.
+## Dataset
 
-## Key Metrics
+**Dataset:** Sample Superstore
 
-- Total Revenue
-- Total Orders
-- Total Customers
-- Average Order Value
-- Monthly Sales
-- Region-wise Sales
-- ## Live Dashboard
-- https://app.powerbi.com/links/ha49gMh5OA?ctid=f471b67a-c3c8-44df-8d36-5652865ad709&pbi_source=linkShare
+The dataset contains sales transactions and business information, including:
 
+- Order ID
+- Order Date
+- Customer Segment
+- Product Category
+- Region
+- Sales
+- Quantity
+- Discount
+- Profit
+
+## Key Business Insights
+
+- Total Sales: ₹22,97,201 approximately
+- Total Profit: ₹2,86,397 approximately
+- Total Orders: 5,009
+- Total Records: 9,994
+- Average Order Value: ₹459 approximately
+
+## Project Structure
+
+```text
+InsightIQ/
+│
+├── index.html
+├── Sample - Superstore.csv
+├── InsightIQ_Dashboard.pdf
+├── README.md
+└── InsightIQ_Data_Analysis.ipynb
+```
+
+## Dashboard
+
+The project includes an interactive web dashboard with KPI cards, charts, and filters.
+
+**Live Website:**
+https://snehakumari17640.github.io/InsightIQ/
+
+**GitHub Repository:**
+https://github.com/Snehakumari17640/InsightIQ
+
+**Power BI Dashboard:**
+Open `InsightIQ_Dashboard.pdf` from the repository to view the exported report.
+
+## Learning Outcomes
+
+- Understanding the data analytics workflow
+- Cleaning and analyzing a real-world dataset
+- Creating meaningful business insights
+- Developing interactive data visualizations
+- Building a dashboard for business decision-making
+
+## Project Status
+
+Completed – Week 1 Data Analytics Project
+
+---
+
+**Developed as part of the Data Analytics Internship at ReadyNest.**
